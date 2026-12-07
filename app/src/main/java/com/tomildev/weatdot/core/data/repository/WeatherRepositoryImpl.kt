@@ -1,13 +1,20 @@
 package com.tomildev.weatdot.core.data.repository
 
+import android.net.http.HttpException
+import android.os.Build
+import androidx.annotation.RequiresExtension
 import com.tomildev.weatdot.core.data.dao.WeatherDao
 import com.tomildev.weatdot.core.data.mapper.toWeatherEntity
 import com.tomildev.weatdot.core.data.mapper.toWeatherInfo
 import com.tomildev.weatdot.core.data.remote.WeatherApi
+import com.tomildev.weatdot.core.domain.model.NetWorkException
 import com.tomildev.weatdot.core.domain.model.WeatherInfo
 import com.tomildev.weatdot.core.domain.repository.WeatherRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import javax.inject.Inject
 
 class WeatherRepositoryImpl @Inject constructor(
@@ -21,6 +28,7 @@ class WeatherRepositoryImpl @Inject constructor(
         }
     }
 
+    @RequiresExtension(extension = Build.VERSION_CODES.S, version = 7)
     override suspend fun fetchAndCacheWeather(
         lat: Double,
         long: Double,
@@ -32,9 +40,16 @@ class WeatherRepositoryImpl @Inject constructor(
             val entity = responseDto.toWeatherEntity(cityName = cityName, countryName = countryName)
             dao.upsertWeather(entity)
             Result.success(Unit)
+        } catch (e: UnknownHostException) {
+            Result.failure(NetWorkException.NoInternetConnection)
+        } catch (e: ConnectException) {
+            Result.failure(NetWorkException.NoInternetConnection)
+        } catch (e: SocketTimeoutException) {
+            Result.failure(NetWorkException.Timeout)
+        } catch (e: HttpException) {
+            Result.failure(NetWorkException.ServerError)
         } catch (e: Exception) {
-            e.printStackTrace()
-            Result.failure(e)
+            Result.failure(NetWorkException.UknowError)
         }
     }
 }

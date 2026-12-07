@@ -6,6 +6,12 @@
     <string name="main_view_message_updated">¡Actualizado exitosamente!</string>">
     <string name="main_view_message_error">Ha ocurrido un error</string>">
 
+    <!-- ERRORS -->
+    <string name="main_view_error_no_internet">Sin conexión a Internet</string>
+    <string name="main_view_error_server">Error de servidor</string>
+    <string name="main_view_error_time_out">Tiempo de espera superado</string>
+
+
     <!-- COMPONENT STRINGS -->
     <string name="main_view_today">Hoy</string>
     <string name="main_view_today_day">HOY %1$s</string>

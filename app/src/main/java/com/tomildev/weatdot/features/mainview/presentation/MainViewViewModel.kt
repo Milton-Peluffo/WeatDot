@@ -3,10 +3,12 @@ package com.tomildev.weatdot.features.mainview.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tomildev.weatdot.R
+import com.tomildev.weatdot.core.domain.model.NetWorkException
 import com.tomildev.weatdot.core.domain.use_case.AppUseCases
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -83,14 +85,14 @@ class MainViewViewModel @Inject constructor(
 
     fun fetchCurrentGpsLocation() {
         viewModelScope.launch {
-            val location = appUseCases.getLocationUseCase()
-            if (location != null) {
+            val coordinates = appUseCases.getLocationUseCase()
+            if (coordinates != null) {
                 try {
                     val userLanguage = Locale.getDefault().language
 
                     val userLocation = appUseCases.getCityAndCountryUseCase(
-                        latitude = location.latitude,
-                        longitude = location.longitude,
+                        latitude = coordinates.latitude,
+                        longitude = coordinates.longitude,
                         language = userLanguage
                     )
                     appUseCases.saveLocationUseCase(userLocation)
@@ -122,14 +124,23 @@ class MainViewViewModel @Inject constructor(
                 }
             }
             delay(1500L.milliseconds)
-            result.onFailure {
+            result.onFailure { exception ->
+
+                val errorRes = when (exception) {
+                    is NetWorkException.NoInternetConnection -> R.string.main_view_error_no_internet
+                    is NetWorkException.ServerError -> R.string.main_view_error_server
+                    is NetWorkException.Timeout -> R.string.main_view_error_time_out
+                    else -> null
+                }
+
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        statusMessageRes = R.string.main_view_message_error
+                        statusMessageRes = errorRes
                     )
                 }
             }
+            delay(3000L.milliseconds)
             _uiState.update { it.copy(statusMessageRes = null) }
         }
     }

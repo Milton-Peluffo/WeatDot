@@ -7,6 +7,11 @@
     <string name="main_view_message_updated">Updated successfully</string>">
     <string name="main_view_message_error">An error occurred</string>">
 
+    <!-- ERRORS -->
+    <string name="main_view_error_no_internet">No internet connection</string>
+    <string name="main_view_error_server">Server error</string>
+    <string name="main_view_error_time_out">Time out exceeded</string>
+
     <!-- COMPONENT STRINGS -->
     <string name="main_view_today">Today</string>
     <string name="main_view_today_day">TODAY %1$s</string>
