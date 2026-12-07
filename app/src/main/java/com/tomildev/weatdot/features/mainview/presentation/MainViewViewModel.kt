@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * ViewModel managing UI state and user interactions for the main weather screen.
@@ -83,14 +84,14 @@ class MainViewViewModel @Inject constructor(
 
     fun fetchCurrentGpsLocation() {
         viewModelScope.launch {
-            val location = appUseCases.getLocationUseCase()
-            if (location != null) {
+            val coordinates = appUseCases.getLocationUseCase()
+            if (coordinates != null) {
                 try {
                     val userLanguage = Locale.getDefault().language
 
                     val userLocation = appUseCases.getCityAndCountryUseCase(
-                        latitude = location.latitude,
-                        longitude = location.longitude,
+                        latitude = coordinates.latitude,
+                        longitude = coordinates.longitude,
                         language = userLanguage
                     )
                     appUseCases.saveLocationUseCase(userLocation)

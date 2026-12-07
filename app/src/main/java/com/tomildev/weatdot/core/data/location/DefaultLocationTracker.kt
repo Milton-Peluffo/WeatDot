@@ -10,6 +10,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.Priority
 import com.tomildev.weatdot.core.domain.location.LocationTracker
+import com.tomildev.weatdot.core.domain.model.Coordinates
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
@@ -39,7 +40,7 @@ class DefaultLocationTracker @Inject constructor(
      * GPS/Network is enabled; `null` otherwise or if retrieval fails.
      */
 
-    override suspend fun getCurrentLocation(): Location? {
+    override suspend fun getCurrentLocation(): Coordinates? {
         val hasAccessFineLocationPermission = ContextCompat.checkSelfPermission(
             this.application,
             Manifest.permission.ACCESS_FINE_LOCATION
@@ -60,10 +61,17 @@ class DefaultLocationTracker @Inject constructor(
         }
 
         return try {
-            this.locationClient.getCurrentLocation(
+            val androidLocation = this.locationClient.getCurrentLocation(
                 Priority.PRIORITY_BALANCED_POWER_ACCURACY,
                 null
             ).await()
+
+            androidLocation?.let {
+                Coordinates(
+                    latitude = it.latitude,
+                    longitude = it.longitude
+                )
+            }
         } catch (e: Exception) {
             null
         }

@@ -1,7 +1,11 @@
 package com.tomildev.weatdot.core.domain.location
 
-import android.location.Location
+import com.tomildev.weatdot.core.domain.model.Coordinates
+
+/**
+ * Domain interface for retrieving device location coordinates.
+ */
 
 interface LocationTracker {
-    suspend fun getCurrentLocation(): Location?
+    suspend fun getCurrentLocation(): Coordinates?
 }

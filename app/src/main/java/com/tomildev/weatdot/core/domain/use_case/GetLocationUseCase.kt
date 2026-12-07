@@ -1,7 +1,7 @@
 package com.tomildev.weatdot.core.domain.use_case
 
-import android.location.Location
 import com.tomildev.weatdot.core.domain.location.LocationTracker
+import com.tomildev.weatdot.core.domain.model.Coordinates
 import javax.inject.Inject
 
 /**
@@ -13,9 +13,9 @@ class GetLocationUseCase @Inject constructor(
     /**
      * Retrieves the current device location asynchronously.
      *
-     * @return The device [Location] if permissions and GPS services are active, or `null` otherwise.
+     * @return The device [Coordinates] if permissions and GPS services are active, or `null` otherwise.
      */
-    suspend operator fun invoke(): Location? {
+    suspend operator fun invoke(): Coordinates? {
         return locationTracker.getCurrentLocation()
     }
 }
