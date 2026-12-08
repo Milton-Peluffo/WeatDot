@@ -40,6 +40,9 @@ android {
 
 dependencies {
 
+    // SPLASH SCREEN
+    implementation(libs.androidx.core.splashscreen)
+
     // UNIT TESTING
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
