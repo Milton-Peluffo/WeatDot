@@ -190,4 +190,4 @@ El texto completo está en [LICENSE](LICENSE). Las librerías y servicios de ter
 
 - Datos meteorológicos de [Open-Meteo](https://open-meteo.com/).
 - Geocodificación inversa de [BigDataCloud](https://www.bigdatacloud.com/).
-- Fuente punteada de [Online web fonts](http://www.onlinewebfonts.com).
+- Fuente de letra punteada de [Online web fonts](http://www.onlinewebfonts.com).
