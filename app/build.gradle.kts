@@ -6,17 +6,17 @@ plugins {
 }
 
 android {
-    namespace = "com.tomildev.weatdot"
+    namespace = "com.tomillabs.weatdot"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.tomildev.weatdot"
+        applicationId = "com.tomillabs.weatdot"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
