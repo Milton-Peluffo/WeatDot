@@ -1,5 +1,7 @@
 package com.tomillabs.weatdot.features.mainview.preferences.app_preferences
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.BottomSheetDefaults
@@ -8,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import com.tomillabs.weatdot.R
@@ -15,9 +18,9 @@ import com.tomillabs.weatdot.core.presentation.components.bottomsheets.BottomShe
 import com.tomillabs.weatdot.core.presentation.components.containers.AppItemGroups
 import com.tomillabs.weatdot.core.presentation.components.listitems.AppListItem
 import com.tomillabs.weatdot.core.presentation.components.spacers.VerticalSpacer
-import com.tomillabs.weatdot.features.mainview.presentation.rememberMainViewScreenState
 import com.tomillabs.weatdot.ui.theme.AppDrawables
 import com.tomillabs.weatdot.ui.theme.Dimens
+import androidx.core.net.toUri
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -26,16 +29,29 @@ fun AppPreferencesBottomSheet(
     onDismissRequest: () -> Unit,
     sheetState: SheetState,
 ) {
-
+    val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val screenState = rememberMainViewScreenState(
-        sheetState = sheetState
-    )
+
+    fun openUrlSafely(url: String) {
+        if (url.isBlank()) return
+        onDismissRequest()
+        runCatching {
+            uriHandler.openUri(url)
+        }.onFailure {
+            runCatching {
+                val intent = Intent(Intent.ACTION_VIEW, url.toUri()).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
+            }
+        }
+    }
+
     BottomSheetContainers.Close(
         modifier = modifier
             .statusBarsPadding(),
         onDismissRequest = onDismissRequest,
-        sheetState = screenState.sheetState,
+        sheetState = sheetState,
         scrollState = rememberScrollState(),
         dragHandle = {
             BottomSheetDefaults.DragHandle(
@@ -51,7 +67,7 @@ fun AppPreferencesBottomSheet(
                         title = stringResource(id = R.string.preferences_rate),
                         icon = AppDrawables.Icons.GooglePlay,
                         onClick = {
-                            uriHandler.openUri("")
+                            openUrlSafely("https://play.google.com/store/apps/details?id=com.tomillabs.weatdot")
                         }
                     )
                 },
@@ -60,7 +76,7 @@ fun AppPreferencesBottomSheet(
                         title = stringResource(id = R.string.preferences_terms),
                         icon = AppDrawables.Icons.SheetShield,
                         onClick = {
-                            uriHandler.openUri("https://milton-peluffo.github.io/tomil-labs-legal/apps/weatdot/privacy-policy/")
+                            openUrlSafely("https://milton-peluffo.github.io/tomil-labs-legal/apps/weatdot/privacy-policy/")
                         }
                     )
                 },

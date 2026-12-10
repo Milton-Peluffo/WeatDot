@@ -120,7 +120,7 @@ fun MainViewContent(
     AppScaffold(
         topBar = {
             AppTopBars.ButtonTopBar(
-                icon = AppDrawables.Icons.ClearSky,
+                icon = AppDrawables.Icons.Menu,
                 onClick =  { screenState.openMainViewPreferences() },
             )
         },
