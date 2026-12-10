@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -44,7 +45,9 @@ import com.tomillabs.weatdot.core.presentation.components.spacers.HorizontalSpac
 import com.tomillabs.weatdot.core.presentation.components.spacers.VerticalSpacer
 import com.tomillabs.weatdot.core.presentation.components.texts.SectionText
 import com.tomillabs.weatdot.core.presentation.components.texts.Texts
+import com.tomillabs.weatdot.core.presentation.components.topbars.AppTopBars
 import com.tomillabs.weatdot.core.util.TimeFormatter
+import com.tomillabs.weatdot.features.mainview.preferences.app_preferences.AppPreferencesBottomSheet
 import com.tomillabs.weatdot.features.mainview.presentation.components.WeatherDataContainer
 import com.tomillabs.weatdot.features.mainview.presentation.components.cards.DailyWeatherItemCard
 import com.tomillabs.weatdot.features.mainview.presentation.components.cards.HourlyWeatherCard
@@ -54,6 +57,12 @@ import com.tomillabs.weatdot.ui.theme.Dimens
 import com.tomillabs.weatdot.ui.theme.NDotFontFamily
 import com.tomillabs.weatdot.ui.theme.TechMonoFontFamily
 
+/**
+ * Stateful composable.
+ *
+ * Connects to [MainViewViewModel], collects [MainViewUiState], owns the location permission
+ * launcher, and triggers location and refresh actions.
+ */
 @Composable
 fun MainViewScreen(
     modifier: Modifier = Modifier,
@@ -87,6 +96,15 @@ fun MainViewScreen(
     )
 }
 
+/**
+ * Stateful composable.
+ *
+ * Displays the weather UI and owns the scroll state used for the parallax header effect.
+ * Application data remains passed in through [uiState], and refresh actions are delegated
+ * through [onRefresh].
+ */
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainViewContent(
     modifier: Modifier = Modifier,
@@ -96,9 +114,16 @@ fun MainViewContent(
     val currentWeather = uiState.weatherInfo?.currentWeather
     val context = LocalContext.current
     val systemFormat = TimeFormatter.getSystemTimeFormat(context)
+    val screenState = rememberMainViewScreenState()
     val scrollState = rememberScrollState()
 
     AppScaffold(
+        topBar = {
+            AppTopBars.ButtonTopBar(
+                icon = AppDrawables.Icons.ClearSky,
+                onClick =  { screenState.openMainViewPreferences() },
+            )
+        },
         modifier = modifier.fillMaxSize(),
     ) { innerPadding ->
         PullToRefreshBox(
@@ -157,7 +182,7 @@ fun MainViewContent(
                 )
 
                 WeatherDataContainer(
-                    modifier = Modifier.padding(horizontal = Dimens.ScreenHorizontalPadding)
+                    modifier = Modifier
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -229,9 +254,28 @@ fun MainViewContent(
                 }
             }
         }
+
+        // ============== DIALOGS & BOTTOMSHEETS ==============
+        when (val action = screenState.activeAction) {
+            is MainScreenAction.MainViewPreferences -> {
+                AppPreferencesBottomSheet(
+                    onDismissRequest = { screenState.dismissAction() },
+                    sheetState = screenState.sheetState,
+                )
+            }
+
+            else -> {}
+        }
     }
+
 }
 
+/**
+ * Stateful composable.
+ *
+ * Renders the weather header from [uiState] and owns the remembered Lottie composition state.
+ * It has no externally writable state.
+ */
 @Composable
 private fun MainViewHeader(
     uiState: MainViewUiState,

@@ -1,14 +1,12 @@
 package com.tomillabs.weatdot.core.presentation.components.listitems
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -22,57 +20,20 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tomillabs.weatdot.core.presentation.components.containers.AppBox
 import com.tomillabs.weatdot.core.presentation.components.containers.AppBoxDefaults
-import com.tomillabs.weatdot.core.presentation.components.selection.AppChip
 import com.tomillabs.weatdot.core.presentation.components.spacers.HorizontalSpacer
-import com.tomillabs.weatdot.core.presentation.components.spacers.VerticalSpacer
 import com.tomillabs.weatdot.core.presentation.components.texts.Texts
 import com.tomillabs.weatdot.ui.theme.Alpha
-import com.tomillabs.weatdot.ui.theme.Dimens
 import com.tomillabs.weatdot.ui.theme.AppDrawables
-
-data class AppListItemOption(
-    val text: String,
-    val iconRes: Int,
-    val isSelected: Boolean,
-    val selectedColor: Color,
-    val onClick: () -> Unit
-)
+import com.tomillabs.weatdot.ui.theme.Dimens
 
 private val LocalIsGrouped = compositionLocalOf { false }
 
 object AppListItem {
 
-    @Composable
-    fun Static(
-        modifier: Modifier = Modifier,
-        icon: Int? = null,
-        containerColor: Color? = null,
-        title: String,
-        subtitle: String? = null,
-        isWarning: Boolean = false,
-        trailingContent: @Composable (() -> Unit)? = null,
-    ) {
-        val contentColor =
-            if (isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
 
-        AppListItemContainer(
-            modifier = modifier,
-            containerColor = containerColor
-        ) {
-            ListItem(
-                icon = icon,
-                title = title,
-                subtitle = subtitle,
-                contentColor = contentColor,
-                trailingContent = {
-                    trailingContent?.invoke()
-                })
-        }
-    }
-
-    /** Componente de tipo navegación con icono chevron al final,
-     * este puede contener un componente opcional para a la izquierda del icono para mostrar información específica.
-     * */
+    /** Navigation component with a chevron icon at the end.
+     * It can include an optional component to the left of the icon to display specific information.
+     * **/
     @Composable
     fun Navigation(
         onClick: () -> Unit,
@@ -83,7 +44,7 @@ object AppListItem {
         subtitle: String? = null,
         trailingContent: @Composable (() -> Unit)? = null,
     ) {
-        AppListItemContainer(
+        HabitiiListItemContainer(
             modifier = modifier,
             containerColor = containerColor,
             onClick = onClick
@@ -108,50 +69,74 @@ object AppListItem {
         }
     }
 
-    @OptIn(ExperimentalLayoutApi::class)
     @Composable
-    fun Selection(
+    fun Action(
+        modifier: Modifier = Modifier,
         icon: Int? = null,
         containerColor: Color? = null,
         title: String,
         subtitle: String? = null,
-        options: List<AppListItemOption>,
-        modifier: Modifier = Modifier,
-        columns: Int = 2
+        isWarning: Boolean = false,
+        trailingContent: @Composable (() -> Unit)? = null,
+        isLoading: Boolean = false,
+        onClick: () -> Unit,
     ) {
-        AppListItemContainer(modifier = modifier, containerColor = containerColor) {
-            Column(modifier = Modifier.padding(Dimens.SpacingMedium)) {
-                ListItem(
-                    icon = icon,
-                    title = title,
-                    subtitle = subtitle,
-                    padding = 0.dp
-                )
-                VerticalSpacer(Dimens.SpacingMedium)
+        val contentColor =
+            if (isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
 
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.SpacingSmall),
-                    verticalArrangement = Arrangement.spacedBy(Dimens.SpacingSmall),
-                    maxItemsInEachRow = columns
-                ) {
-                    options.forEach { option ->
-                        AppChip(
-                            modifier = Modifier.weight(1f),
-                            text = option.text,
-                            iconSize = Dimens.IconSizeExtraSmall,
-                            iconRes = option.iconRes,
-                            isSelected = option.isSelected,
-                            onClick = option.onClick
+        HabitiiListItemContainer(
+            modifier = modifier,
+            containerColor = containerColor,
+            onClick = onClick
+        ) {
+            ListItem(
+                icon = icon,
+                title = title,
+                subtitle = subtitle,
+                contentColor = contentColor,
+                trailingContent = {
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(Dimens.IconSizeNormal),
+                            color = contentColor,
+                            strokeWidth = Dimens.BorderNormal
                         )
                     }
-                }
-            }
+                    trailingContent?.invoke()
+                })
         }
     }
 
     @Composable
-    private fun AppListItemContainer(
+    fun Static(
+        modifier: Modifier = Modifier,
+        icon: Int? = null,
+        containerColor: Color? = null,
+        title: String,
+        subtitle: String? = null,
+        isWarning: Boolean = false,
+        trailingContent: @Composable (() -> Unit)? = null,
+    ) {
+        val contentColor =
+            if (isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+
+        HabitiiListItemContainer(
+            modifier = modifier,
+            containerColor = containerColor
+        ) {
+            ListItem(
+                icon = icon,
+                title = title,
+                subtitle = subtitle,
+                contentColor = contentColor,
+                trailingContent = {
+                    trailingContent?.invoke()
+                })
+        }
+    }
+
+    @Composable
+    private fun HabitiiListItemContainer(
         modifier: Modifier = Modifier,
         containerColor: Color? = null,
         onClick: (() -> Unit)? = null,

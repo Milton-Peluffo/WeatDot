@@ -36,12 +36,12 @@ fun WeatherDataContainer(
                 )
             )
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(Dimens.SpacingTiny)
+            .padding(Dimens.SpacingMedium)
     ) {
         Box(
             modifier = Modifier
-                .padding(top = Dimens.SpacingSmall)
-                .width(36.dp)
+                .padding(top = Dimens.SpacingExtraSmall)
+                .width(33.dp)
                 .height(4.dp)
                 .clip(CircleShape)
                 .background(dragHandleColor)
