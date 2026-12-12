@@ -3,7 +3,7 @@
 
     <!-- PREFERENCES ITEM TEXTS -->
     <string name="preferences_title">Preferences</string>
-    <string name="preferences_rate">Rate Us On Play Store</string>
+    <string name="preferences_rate">Rate On Play Store</string>
     <string name="preferences_terms">Terms and Conditions</string>
     <string name="preferences_version">Version 1.0.0</string>
 </resources>
