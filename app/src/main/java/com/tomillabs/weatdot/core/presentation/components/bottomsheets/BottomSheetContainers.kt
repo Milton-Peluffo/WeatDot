@@ -3,6 +3,7 @@ package com.tomillabs.weatdot.core.presentation.components.bottomsheets
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -38,7 +40,8 @@ object BottomSheetContainers {
         sheetState: SheetState,
         scrollState: ScrollState? = null,
         contentModifier: Modifier = Modifier,
-        content: @Composable () -> Unit
+        dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
+        content: @Composable () -> Unit,
     ) {
         Base(
             modifier = modifier,
@@ -48,13 +51,25 @@ object BottomSheetContainers {
             sheetState = sheetState,
             scrollState = scrollState,
             contentModifier = contentModifier,
+            dragHandle = dragHandle,
             header = {
                 HeaderWrapper {
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        AppButtons.IconButton(
-                            onClick = onDismissRequest,
-                            icon = AppDrawables.Icons.Close
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Texts.TitleMedium(
+                            text = "Preferencias"
                         )
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.CenterEnd
+                        ) {
+                            AppButtons.IconButton(
+                                onClick = onDismissRequest,
+                                icon = AppDrawables.Icons.Close
+                            )
+                        }
                     }
                 }
             },

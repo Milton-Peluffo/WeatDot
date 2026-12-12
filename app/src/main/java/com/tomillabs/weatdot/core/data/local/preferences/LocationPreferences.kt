@@ -36,10 +36,10 @@ class LocationPreferences @Inject constructor(
 
     val savedLocationFlow: Flow<SavedLocation> = context.dataStore.data.map { preferences ->
         SavedLocation(
-            latitude = preferences[Keys.LATITUDE] ?: 51.5074,
-            longitude = preferences[Keys.LONGITUDE] ?: -0.1278,
-            cityName = preferences[Keys.CITY_NAME] ?: "London",
-            countryName = preferences[Keys.COUNTRY_NAME] ?: "United Kingdom"
+            latitude = preferences[Keys.LATITUDE] ?: 4.7110,
+            longitude = preferences[Keys.LONGITUDE] ?: -74.0721,
+            cityName = preferences[Keys.CITY_NAME] ?: "Bogotá DC",
+            countryName = preferences[Keys.COUNTRY_NAME] ?: "Colombia"
         )
     }
 

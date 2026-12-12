@@ -8,9 +8,24 @@ object AppDrawables {
 
     object Icons {
         @DrawableRes
+        val GooglePlay = R.drawable.ic_google_play
+
+        @DrawableRes
+        val SheetShield = R.drawable.ic_file_shield
+
+        @DrawableRes
+        val CloudSpark = R.drawable.ic_cloud_spark
+
+        @DrawableRes
         val Cloud = R.drawable.ic_cloud
+
+        @DrawableRes
         val CloudOff = R.drawable.ic_cloud_off
+
+        @DrawableRes
         val Close = R.drawable.ic_close_outlined
+
+        @DrawableRes
         val Menu = R.drawable.ic_menu
 
         @DrawableRes
