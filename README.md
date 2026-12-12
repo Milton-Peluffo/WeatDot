@@ -172,9 +172,9 @@ WeatDot es **código disponible: source-available**, no software de código abie
 
 | Permitido | No permitido sin autorización |
 | :-- | :-- |
-| Clonar y hacer fork del repositorio | Publicar la app o sus derivados en Google Play u otra tienda |
+| Clonar y revisar el repositorio | Publicar la app o sus derivados en Google Play u otra tienda |
 | Compilar y ejecutar la app en tus dispositivos | Distribuir APK o AAB por cualquier canal |
-| Modificarla en tu copia o fork, con fines personales, educativos o de investigación | Vender o monetizar la app o sus derivados (anuncios, compras, suscripciones) |
+| Modificarla en tu copia, con fines personales, educativos o de investigación | Vender o monetizar la app o sus derivados (anuncios, compras, suscripciones) |
 | Revisar el código con fines de evaluación profesional | Usarla en un producto o servicio comercial, o presentarla como obra propia |
 
 El texto completo está en [LICENSE](LICENSE). Las librerías y servicios de terceros se rigen por sus propias licencias.

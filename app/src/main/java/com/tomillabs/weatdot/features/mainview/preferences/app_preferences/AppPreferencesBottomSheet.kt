@@ -1,7 +1,6 @@
 package com.tomillabs.weatdot.features.mainview.preferences.app_preferences
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.BottomSheetDefaults
@@ -13,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import com.tomillabs.weatdot.BuildConfig
 import com.tomillabs.weatdot.R
 import com.tomillabs.weatdot.core.presentation.components.bottomsheets.BottomSheetContainers
 import com.tomillabs.weatdot.core.presentation.components.containers.AppItemGroups
@@ -84,7 +84,7 @@ fun AppPreferencesBottomSheet(
         )
         VerticalSpacer(Dimens.SpacingSmall)
         AppListItem.Static(
-            title = stringResource(id = R.string.preferences_version),
+            title = stringResource(id = R.string.preferences_version, BuildConfig.VERSION_NAME),
             icon = AppDrawables.Icons.CloudSpark,
         )
     }

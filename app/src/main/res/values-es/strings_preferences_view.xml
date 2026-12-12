@@ -5,5 +5,5 @@
     <string name="preferences_title">Preferencias</string>
     <string name="preferences_rate">Valorar en Play Store</string>
     <string name="preferences_terms">Terminos y Condiciones</string>
-    <string name="preferences_version">Versión 1.0.0</string>
+    <string name="preferences_version">Versión %1$s</string>
 </resources>
