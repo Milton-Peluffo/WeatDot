@@ -137,8 +137,7 @@ WeatDot está en desarrollo activo y todo está sujeto a cambios. Pronto estará
 
 - Datos meteorológicos de [Open-Meteo](https://open-meteo.com/).
 - Geocodificación inversa de [BigDataCloud](https://www.bigdatacloud.com/).
-- Fuente de letra punteada de [Online web fonts](http://www.onlinewebfonts.com).
-- Fuente de letra punteada de [Online web fonts](http://www.onlinewebfonts.com).
+- Fuente de letra Ndot 57 Aligned de [Online web fonts](https://www.onlinewebfonts.com/download/d7a74ed36ff0603a3e41b6da32c47f03).
 - Fuente Tech Mono de [Fonts Google](https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn).
 - Los iconos SVG originales y las animaciones de puntos son de mi propiedad.
 

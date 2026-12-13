@@ -137,7 +137,7 @@ WeatDot is under active development and everything is subject to change. It will
 
 - Weather data from [Open-Meteo](https://open-meteo.com/).
 - Reverse geocoding from [BigDataCloud](https://www.bigdatacloud.com/).
-- Dotted font from [Online web fonts](http://www.onlinewebfonts.com).
+- Ndot 57 Aligned font from [Online web fonts](https://www.onlinewebfonts.com/download/d7a74ed36ff0603a3e41b6da32c47f03).
 - Tech Mono font from [Fonts Google](https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn).
 - Original SVG icons and dot animations are under my ownership.
 
