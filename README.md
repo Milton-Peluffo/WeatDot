@@ -1,193 +1,144 @@
-<div align="center">
+<p align="center">
+  <img src="assets/icon.png" alt="WeatDot icon" width="110">
+</p>
 
- <img src="docs/images/weatdot-icon.png" width="15%">
+<p align="center">
+  <img src="assets/banner/banner.png" alt="WeatDot, weather app for Android" width="100%">
+</p>
 
-# WeatDot
+<p align="center">
+  <b>English</b> · <a href="README.es.md">Español</a>
+</p>
 
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
+  <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white">
+  <img alt="Open-Meteo" src="https://img.shields.io/badge/data-Open--Meteo-ff2a2a?style=for-the-badge">
+</p>
 
-WeatDot es una app meteorológica moderna para Android que muestra el clima actual y los pronósticos de una forma clara, rápida y visual.
+<h1 align="center">WeatDot</h1>
+<p align="center"><b>Minimal weather, drawn in dots.</b><br>Simple and elegant.</p>
 
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat&logo=jetpackcompose&logoColor=white)
-![MVVM](https://img.shields.io/badge/MVVM-512BD4?style=flat&logo=architecture&logoColor=white)
-![Clean Architecture](https://img.shields.io/badge/Clean%20Architecture-02569B?style=flat&logo=cleanarchitecture&logoColor=white)
-![Hilt](https://img.shields.io/badge/Hilt-3DDC84?style=flat&logo=android&logoColor=white)
-![Room](https://img.shields.io/badge/Room-8A2BE2?style=flat&logo=sqlite&logoColor=white)
-![Retrofit](https://img.shields.io/badge/Retrofit-48B983?style=flat&logo=square&logoColor=white)
-![Gson](https://img.shields.io/badge/Gson-FF6F00?style=flat&logo=json&logoColor=white)
-![DataStore](https://img.shields.io/badge/DataStore-4285F4)
-![Fused Location](https://img.shields.io/badge/Play%20Services%20Fused%20Location-4285F4?style=flat&logo=googlemaps&logoColor=white)
-
-[Capturas](#capturas) · [Arquitectura](#arquitectura) · [Ejecutar](#como-ejecutarlo) · [Pruebas](#pruebas) · [Licencia](#licencia)
-
-</div>
-
----
-
-## Capturas
-
-<div align="center">
-  <img src="docs/images/weatdot-frames.png" width="100%">
-  <br><br>
-  <img src="docs/images/weatdot-animated-frame.gif" width="500">
-</div>
+<p align="center">
+  <img src="assets/hero.png" alt="WeatDot screens" width="85%">
+</p>
 
 ---
 
-## Funcionalidades
+## What is WeatDot?
 
-- Clima actual: temperatura, humedad, viento y presión.
-- Pronóstico por hora del día y pronóstico diario.
-- Ubicación por GPS con geocodificación inversa (ciudad y país en el idioma del dispositivo).
-- Persistencia de la última ubicación con DataStore, con respaldo si no hay GPS ni permisos (Londres por defecto).
-- Caché local con Room: la app sigue mostrando datos sin conexión.
-- Actualización con pull-to-refresh.
-- Animaciones de clima con Lottie.
-- Tema claro y oscuro.
-- Interfaz en español e inglés.
-- No requiere API keys ni configuración previa.
+WeatDot is an app that shows you the weather in a different way. At the center of the screen, the sky comes to life through animated pixel-dot art that turns clouds, rain and sun into a small animated visual piece. Next to it, your city's temperature, with no noise and no distractions.
 
----
+Swipe up and you will see everything you need: humidity, wind, pressure, today's forecast hour by hour and the forecast for the next seven days.
 
-## Arquitectura
+## Screenshots
 
-WeatDot sigue **Clean Architecture** en tres capas, con **MVVM y flujo unidireccional de datos (UDF)** en la presentación y **Hilt** para la inyección de dependencias.
+<table align="center"><tr>
+<td align="center" width="50%"><img src="assets/screenshots/home.png" width="260" alt="Live conditions"><br><sub><b>Live conditions</b></sub></td>
+<td align="center" width="50%"><img src="assets/screenshots/forecast.png" width="260" alt="Hourly and 7-day forecast"><br><sub><b>Hourly and 7-day forecast</b></sub></td>
+</tr></table>
 
-<div align="center">
-  <img src="docs/images/weatdot-architecture-simple.png" alt="Diagrama de arquitectura de WeatDot" width="100%">
-</div>
+## Features
 
-El detalle completo (casos de uso, repositorios y módulos de Hilt) está en el [diagrama detallado](docs/images/weatdot-architecture-full.png) y en la [documentación de arquitectura](docs/architecture.md).
+| | |
+|---|---|
+| **Live conditions** | Your city, the current temperature and the sky, front and center. |
+| **Animated dot art** | The weather is drawn as an animated pixel-dot illustration that changes with the sky. |
+| **Weather details** | Humidity, wind speed and atmospheric pressure at a glance. |
+| **Hourly forecast** | See how the day unfolds, hour by hour. |
+| **7-day forecast** | Maximum and minimum temperatures for the whole week, with a clear icon for every condition. |
+| **Your location** | Uses your GPS location just once, and the app remembers the place you saved. |
+| **Pull to refresh** | Pull down to get the latest forecast whenever you want. |
+| **Local cache** | The last forecast is stored on the device, so the app always has something to show instantly, even without a connection. |
+| **Distinct design** | Dark and minimal, with a dotted typeface and an elegant accent. |
 
-| Capa | Qué contiene | Responsabilidad |
-| :-- | :-- | :-- |
-| **Presentation** | `MainViewScreen`, `MainViewViewModel`, `MainViewUiState` | Dibuja la UI, pide permisos y expone un `StateFlow` inmutable. No conoce Retrofit, Room ni DataStore. |
-| **Domain** | `AppUseCases`, `WeatherRepository`, `LocationRepository`, `LocationTracker`, modelos | Reglas de la app y **contratos**. No sabe cómo se obtienen los datos. |
-| **Data** | `WeatherRepositoryImpl`, `LocationRepositoryImpl`, Retrofit, Room, DataStore, `DefaultLocationTracker`, mappers | Implementa los contratos y conecta con APIs, base de datos y GPS. |
+## How it works
 
-### Flujo de datos
+WeatDot follows **Clean Architecture** with three layers, **MVVM** in the presentation layer and a unidirectional data flow: the UI sends actions down and observes the state that flows back up.
 
-1. El usuario abre la app o hace pull-to-refresh, y `MainViewScreen` envía el evento al ViewModel.
-2. El ViewModel obtiene la ubicación (GPS o la última guardada) a través de `AppUseCases`.
-3. El repositorio consulta Open-Meteo con Retrofit y mapea la respuesta (DTO) a una entidad.
-4. La entidad se guarda en Room con un upsert.
-5. Room emite un `Flow`, el mapper lo convierte a `WeatherInfo` y el ViewModel actualiza el `StateFlow`.
-6. Compose se recompone con el nuevo estado.
+<p align="center">
+  <img src="assets/diagrams/architecture.svg" alt="WeatDot architecture diagram" width="100%">
+</p>
 
-### Decisiones de diseño
+- **Presentation.** Jetpack Compose screens with Material 3. The `MainViewViewModel` holds the UI state, handles location permissions and refresh, and syncs the weather using Kotlin Flows.
+- **Domain.** Pure Kotlin with no Android dependencies: the weather and location models, the repository contracts and one use case per operation (`FetchWeather`, `GetWeatherFlow`, `GetLocation`, `GetSavedLocation`, `SaveLocation`, `GetCityAndCountry`).
+- **Data.** Repository implementations that combine remote sources (Retrofit with Open-Meteo for the forecast and BigDataCloud for reverse geocoding) and local storage (Room and Preferences DataStore). A `WeatherMapper` translates API data, database entities and domain models. Location comes from the Fused Location Provider.
+- **Dependency injection.** Dagger Hilt, with modules for the app, the database and the location tracker.
 
-| Decisión | Por qué |
-| :-- | :-- |
-| **Room como fuente de datos de la UI** | La pantalla solo observa la base local. La red únicamente escribe en Room, así la UI no depende de la conexión y los datos siguen disponibles sin internet. |
-| **Interfaces en Domain, implementaciones en Data** | Los casos de uso y el ViewModel no dependen de Retrofit, Room ni DataStore. Se pueden cambiar o simular en tests. |
-| **`AppUseCases` como fachada** | El ViewModel recibe una sola fachada en vez de inyectar múltiples casos de uso por separado, y los tests son más simples. |
-| **MVVM con UDF** | Estado inmutable con `copy`, un único `StateFlow` y eventos hacia abajo. Para una sola pantalla, evitar intents y reducers mantiene el código simple. |
-| **Mappers explícitos (DTO, Entity, Domain)** | Cada capa tiene su propio modelo, así un cambio en la API no se propaga hasta la UI. |
-| **Pantalla stateful y contenido stateless** | `MainViewScreen` maneja estado y permisos; `MainViewContent` solo dibuja, lo que facilita previews y pruebas. |
+### What happens when you open the app
 
----
+<p align="center">
+  <img src="assets/diagrams/weather-flow.svg" alt="Flow when loading the weather" width="100%">
+</p>
 
-## Stack tecnológico
+The ViewModel gets your location, a use case asks the repository for the forecast, and the repository requests it from Open-Meteo and saves it in Room. Because the screen observes the local data, it can show the saved forecast right away and update itself the moment fresh data arrives.
 
-| Área | Tecnologías |
-| :-- | :-- |
-| **Lenguaje** | Kotlin, Coroutines, Flow |
-| **UI** | Jetpack Compose, Material 3, Lottie |
-| **Arquitectura** | Clean Architecture, MVVM, UDF |
-| **Inyección de dependencias** | Hilt y KSP |
-| **Red** | Retrofit, Gson |
-| **Persistencia** | Room, DataStore Preferences |
-| **Ubicación** | Google Play Services (FusedLocationProviderClient) |
-| **Pruebas** | JUnit, MockK, Turbine, Truth, kotlinx-coroutines-test |
-| **Build** | Gradle (Kotlin DSL), Version Catalog |
+## Tech stack
 
----
+| Area | Tools |
+|---|---|
+| Language | Kotlin, Coroutines, Flow |
+| UI | Jetpack Compose, Material 3 |
+| Architecture | Clean Architecture, MVVM, unidirectional data flow |
+| Dependency injection | Dagger Hilt |
+| Networking | Retrofit, Gson, Open-Meteo, BigDataCloud |
+| Storage | Room, Preferences DataStore |
+| Location | Google Play Services, Fused Location Provider |
+| Animation and type | Lottie, NDot and a tech mono typeface |
 
-## Estructura del proyecto
+### Build configuration
 
-```text
-app/src/main/java/com/tomildev/weatdot/
-├── WeatDotApplication.kt        # @HiltAndroidApp
-├── MainActivity.kt              # Punto de entrada
+| | |
+|---|---|
+| Android Gradle Plugin | 9.4.1 |
+| Kotlin | 2.4.21 |
+| Compose BOM | 2026.09.00 |
+| Min SDK | 26 |
+| Target / Compile SDK | 37 |
+
+## Project structure
+
+```
+app/src/main/java/com/tomillabs/weatdot/
 ├── core/
-│   ├── domain/                  # Reglas de negocio
+│   ├── domain/                  # Business rules
 │   │   ├── model/               # WeatherInfo, UserLocation, WeatherType…
 │   │   ├── repository/          # WeatherRepository, LocationRepository (interfaces)
-│   │   ├── location/            # LocationTracker (interfaz)
-│   │   └── use_case/            # AppUseCases y casos de uso individuales
+│   │   ├── location/            # LocationTracker (interface)
+│   │   └── use_case/            # AppUseCases wrapper and individual use cases
 │   ├── data/
 │   │   ├── remote/              # WeatherApi, GeocodingApi (Retrofit) + DTOs
-│   │   ├── local/               # Room y DataStore
+│   │   ├── local/               # Room and DataStore
 │   │   ├── repository/          # WeatherRepositoryImpl, LocationRepositoryImpl
 │   │   ├── location/            # DefaultLocationTracker
 │   │   └── mapper/              # WeatherMapper
 │   ├── di/                      # AppModule, DatabaseModule, LocationModule
-│   └── presentation/components/ # Componentes de UI reutilizables
+│   └── presentation/components/ # Reusable UI components
 ├── features/
-│   └── mainview/presentation/   # Pantalla, ViewModel, UiState y componentes
-└── ui/theme/                    # Colores, tipografía, dimensiones e íconos
+│   └── mainview/presentation/   # Main screen, ViewModel, UiState and components
+│       └── preferences          # Preferences bottom sheet, ViewModel, UiState
+└── ui/theme/                    # icons, theme and UI tools
 ```
+
+## Design
+
+A dark, minimal interface built around a dot look in the style of Nothing OS: the dotted typeface for headlines and temperatures, a tech mono font for the rest and a single red accent. The main illustrations are designed with dots in SVG format and all of them are animated.
+
+All the visuals in this repository are in [`assets/`](assets): the icon, the banner, store screenshots and diagrams.
+
+## Status
+
+WeatDot is under active development and everything is subject to change. It will soon be available on the Play Store.
 
 ---
 
-<h2 id="como-ejecutarlo">Cómo ejecutarlo</h2>
+## Credits and data
 
-**Requisitos:** Android Studio reciente y un dispositivo o emulador con Android 8.0 (API 26) o superior.
+- Weather data from [Open-Meteo](https://open-meteo.com/).
+- Reverse geocoding from [BigDataCloud](https://www.bigdatacloud.com/).
+- Dotted font from [Online web fonts](http://www.onlinewebfonts.com).
+- Tech Mono font from [Fonts Google](https://fonts.google.com/specimen/Share+Tech+Mono?preview.script=Latn).
+- Original SVG icons and dot animations are under my ownership.
 
-```bash
-git clone https://github.com/Milton-Peluffo/WeatDot.git
-```
-
-1. Abre la carpeta en Android Studio y espera a que Gradle sincronice.
-2. Ejecuta la configuración `app` en un emulador o dispositivo.
-3. Acepta el permiso de ubicación para ver el clima de tu zona. Si lo rechazas, la app usa la última ubicación guardada o Londres (por defecto).
-
-Open-Meteo y BigDataCloud se consumen sin autenticación, así que no hace falta ninguna clave.
-
-Por terminal en Windows, usa `gradlew.bat`:
-
-```powershell
-.\gradlew.bat assembleDebug    # compilar
-.\gradlew.bat installDebug     # instalar en un dispositivo conectado
-```
-
----
-
-## Pruebas
-
-```bash
-./gradlew test
-```
-
-| Prueba | Qué verifica |
-| :-- | :-- |
-| `WeatherMapperTest` | Conversión DTO, Entity y modelo de dominio, y filtro de las horas del día. |
-| `MainViewViewModelTest` | Estado inicial, de carga y exitoso, usando MockK y Turbine para observar las emisiones del `StateFlow`. |
-
----
-
-## Licencia
-
-WeatDot es **código disponible: source-available**, no software de código abierto. El código es público para que se pueda leer, compilar y aprender de él, pero su distribución y su uso comercial están reservados al autor.
-
-| Permitido | No permitido sin autorización |
-| :-- | :-- |
-| Clonar y revisar el repositorio | Publicar la app o sus derivados en Google Play u otra tienda |
-| Compilar y ejecutar la app en tus dispositivos | Distribuir APK o AAB por cualquier canal |
-| Modificarla en tu copia, con fines personales, educativos o de investigación | Vender o monetizar la app o sus derivados (anuncios, compras, suscripciones) |
-| Revisar el código con fines de evaluación profesional | Usarla en un producto o servicio comercial, o presentarla como obra propia |
-
-El texto completo está en [LICENSE](LICENSE). Las librerías y servicios de terceros se rigen por sus propias licencias.
-
----
-
-## Documentación
-
-- [Arquitectura detallada](docs/architecture.md)
-- [Diagrama completo](docs/images/weatdot-architecture-full.png)
-
-## Créditos y datos
-
-- Datos meteorológicos de [Open-Meteo](https://open-meteo.com/).
-- Geocodificación inversa de [BigDataCloud](https://www.bigdatacloud.com/).
-- Fuente de letra punteada de [Online web fonts](http://www.onlinewebfonts.com).
+<p align="center"><sub>WeatDot · Weather app for Android · By Tomil Labs</sub></p>
